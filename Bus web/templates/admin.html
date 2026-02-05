@@ -1,0 +1,336 @@
+{% extends 'base.html' %}
+
+{% block title %}Admin Dashboard - Shakthi Travels{% endblock %}
+
+{% block content %}
+<style>
+    .update-active {
+        border-left: 4px solid var(--primary-green);
+    }
+
+    .update-inactive {
+        border-left: 4px solid var(--gray-400);
+    }
+
+    .link-active {
+        color: var(--primary-green);
+    }
+
+    .link-inactive {
+        color: var(--gray-500);
+    }
+</style>
+<section class="booking-section">
+    <div class="container">
+        <div
+            style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; flex-wrap: wrap; gap: 1rem;">
+            <h1 class="section-title" style="margin-bottom: 0;">
+                <i class="fas fa-tachometer-alt"></i> Admin <span>Dashboard</span>
+            </h1>
+            <a href="{{ url_for('logout') }}"
+                style="background: var(--gray-700); color: white; padding: 0.75rem 1.5rem; border-radius: 50px; display: inline-flex; align-items: center; gap: 0.5rem;">
+                <i class="fas fa-sign-out-alt"></i> Logout
+            </a>
+        </div>
+
+        <!-- Stats Cards -->
+        <div
+            style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-bottom: 2rem;">
+            <div
+                style="background: linear-gradient(135deg, var(--primary-red), #c62828); color: white; padding: 1.5rem; border-radius: 12px; text-align: center;">
+                <i class="fas fa-bus" style="font-size: 2rem; margin-bottom: 0.5rem;"></i>
+                <h3 style="font-size: 2rem; margin: 0;">{{ buses|length }}</h3>
+                <p style="opacity: 0.9;">Total Buses</p>
+            </div>
+            <div
+                style="background: linear-gradient(135deg, var(--primary-green), #388e3c); color: white; padding: 1.5rem; border-radius: 12px; text-align: center;">
+                <i class="fas fa-calendar-check" style="font-size: 2rem; margin-bottom: 0.5rem;"></i>
+                <h3 style="font-size: 2rem; margin: 0;">{{ bookings|length }}</h3>
+                <p style="opacity: 0.9;">Bookings</p>
+            </div>
+            <div
+                style="background: linear-gradient(135deg, #9C27B0, #7B1FA2); color: white; padding: 1.5rem; border-radius: 12px; text-align: center;">
+                <i class="fas fa-bullhorn" style="font-size: 2rem; margin-bottom: 0.5rem;"></i>
+                <h3 style="font-size: 2rem; margin: 0;">{{ updates|length }}</h3>
+                <p style="opacity: 0.9;">Updates</p>
+            </div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 2rem;">
+
+            <!-- Add New Bus -->
+            <div class="booking-card">
+                <div class="booking-header" style="background: var(--gray-800);">
+                    <h3><i class="fas fa-plus-circle"></i> Add New Bus</h3>
+                </div>
+                <form action="{{ url_for('add_bus') }}" method="POST" enctype="multipart/form-data"
+                    class="booking-form">
+                    <div class="form-group">
+                        <label for="number">Bus Number *</label>
+                        <input type="text" id="number" name="number" class="form-input" placeholder="e.g. 1234"
+                            required>
+                    </div>
+                    <div class="form-group">
+                        <label for="description">Description</label>
+                        <textarea id="description" name="description" class="form-input" rows="2"
+                            placeholder="AC, Push-back seats..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="main_image"><i class="fas fa-image"></i> Main Image *</label>
+                        <input type="file" id="main_image" name="main_image" class="form-input" accept="image/*"
+                            style="padding: 0.5rem;">
+                    </div>
+                    <div class="form-group">
+                        <label for="gallery_images"><i class="fas fa-images"></i> Gallery Images</label>
+                        <input type="file" name="gallery_images" class="form-input" accept="image/*" multiple
+                            style="padding: 0.5rem;">
+                        <small style="color: var(--gray-500);">Select multiple images for the gallery</small>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="video_url">YouTube Video URL</label>
+                            <input type="url" id="video_url" name="video_url" class="form-input"
+                                placeholder="https://youtube.com/...">
+                        </div>
+                        <div class="form-group">
+                            <label for="seats">Seats</label>
+                            <input type="number" id="seats" name="seats" class="form-input" value="50" min="10"
+                                max="60">
+                        </div>
+                    </div>
+
+                    <!-- Bus Features -->
+                    <div class="form-group">
+                        <label><i class="fas fa-star"></i> Bus Features</label>
+                        <div
+                            style="display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 0.5rem; margin-top: 0.5rem;">
+                            <label
+                                style="display: flex; align-items: center; gap: 0.5rem; font-size: 0.85rem; cursor: pointer;">
+                                <input type="checkbox" name="features" value="Music System"> 🎵 Music System
+                            </label>
+                            <label
+                                style="display: flex; align-items: center; gap: 0.5rem; font-size: 0.85rem; cursor: pointer;">
+                                <input type="checkbox" name="features" value="TV/LCD Screen"> 📺 TV/LCD Screen
+                            </label>
+                            <label
+                                style="display: flex; align-items: center; gap: 0.5rem; font-size: 0.85rem; cursor: pointer;">
+                                <input type="checkbox" name="features" value="AC"> ❄️ AC
+                            </label>
+                            <label
+                                style="display: flex; align-items: center; gap: 0.5rem; font-size: 0.85rem; cursor: pointer;">
+                                <input type="checkbox" name="features" value="Push Back Seats"> 💺 Push Back Seats
+                            </label>
+                            <label
+                                style="display: flex; align-items: center; gap: 0.5rem; font-size: 0.85rem; cursor: pointer;">
+                                <input type="checkbox" name="features" value="DJ Sound"> 🎧 DJ Sound
+                            </label>
+                            <label
+                                style="display: flex; align-items: center; gap: 0.5rem; font-size: 0.85rem; cursor: pointer;">
+                                <input type="checkbox" name="features" value="Laser Lights"> 🌟 Laser Lights
+                            </label>
+                            <label
+                                style="display: flex; align-items: center; gap: 0.5rem; font-size: 0.85rem; cursor: pointer;">
+                                <input type="checkbox" name="features" value="Ambient Lights"> 💡 Ambient Lights
+                            </label>
+                            <label
+                                style="display: flex; align-items: center; gap: 0.5rem; font-size: 0.85rem; cursor: pointer;">
+                                <input type="checkbox" name="features" value="Outer Lighting"> ✨ Outer Lighting
+                            </label>
+                            <label
+                                style="display: flex; align-items: center; gap: 0.5rem; font-size: 0.85rem; cursor: pointer;">
+                                <input type="checkbox" name="features" value="Snow Effect"> ❄️ Snow Effect
+                            </label>
+                            <label
+                                style="display: flex; align-items: center; gap: 0.5rem; font-size: 0.85rem; cursor: pointer;">
+                                <input type="checkbox" name="features" value="CCTV Camera"> 📹 CCTV Camera
+                            </label>
+                            <label
+                                style="display: flex; align-items: center; gap: 0.5rem; font-size: 0.85rem; cursor: pointer;">
+                                <input type="checkbox" name="features" value="WiFi"> 📶 WiFi
+                            </label>
+                            <label
+                                style="display: flex; align-items: center; gap: 0.5rem; font-size: 0.85rem; cursor: pointer;">
+                                <input type="checkbox" name="features" value="Charging Points"> 🔌 Charging Points
+                            </label>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="custom_features">Other Features (comma separated)</label>
+                        <input type="text" id="custom_features" name="custom_features" class="form-input"
+                            placeholder="e.g. Mini Fridge, Curtains, GPS">
+                    </div>
+
+                    <button type="submit" class="btn-submit">
+                        <i class="fas fa-plus"></i> Add Bus
+                    </button>
+                </form>
+            </div>
+
+            <!-- Current Fleet -->
+            <div class="booking-card">
+                <div class="booking-header" style="background: var(--primary-red);">
+                    <h3><i class="fas fa-bus"></i> Manage Fleet ({{ buses|length }})</h3>
+                </div>
+                <div style="padding: 1rem; max-height: 400px; overflow-y: auto;">
+                    {% for bus in buses %}
+                    <div
+                        style="display: flex; align-items: center; gap: 1rem; padding: 1rem; background: var(--gray-50); border-radius: 8px; margin-bottom: 0.75rem;">
+                        <img src="{{ bus.image_url }}" alt="Bus {{ bus.number }}"
+                            style="width: 70px; height: 45px; object-fit: cover; border-radius: 4px;">
+                        <div style="flex: 1;">
+                            <h4 style="margin: 0; font-size: 1rem;">Bus {{ bus.number }}</h4>
+                            <small style="color: var(--gray-500);">{{ bus.seats }} Seats</small>
+                        </div>
+                        <a href="{{ url_for('edit_bus', bus_id=bus.id) }}"
+                            style="color: var(--primary-green); font-size: 1.1rem; padding: 0.5rem;">
+                            <i class="fas fa-edit"></i>
+                        </a>
+                        <a href="{{ url_for('delete_bus', bus_id=bus.id) }}"
+                            onclick="return confirm('Delete Bus {{ bus.number }}?')"
+                            style="color: var(--primary-red); font-size: 1.1rem; padding: 0.5rem;">
+                            <i class="fas fa-trash"></i>
+                        </a>
+                    </div>
+                    {% else %}
+                    <p style="text-align: center; color: var(--gray-500);">No buses added yet.</p>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+
+        <!-- Post Updates Section -->
+        <div
+            style="display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 2rem; margin-top: 2rem;">
+            <!-- Add Update -->
+            <div class="booking-card">
+                <div class="booking-header" style="background: linear-gradient(135deg, #9C27B0, #7B1FA2);">
+                    <h3><i class="fas fa-bullhorn"></i> Post New Update</h3>
+                </div>
+                <form action="{{ url_for('add_update') }}" method="POST" class="booking-form">
+                    <div class="form-group">
+                        <label for="title">Title *</label>
+                        <input type="text" id="title" name="title" class="form-input"
+                            placeholder="e.g. Special Ooty Package!" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="content">Content</label>
+                        <textarea id="content" name="content" class="form-input" rows="3"
+                            placeholder="Details about the update..."></textarea>
+                    </div>
+                    <button type="submit" class="btn-submit"
+                        style="background: linear-gradient(135deg, #9C27B0, #7B1FA2);">
+                        <i class="fas fa-paper-plane"></i> Post Update
+                    </button>
+                </form>
+            </div>
+
+            <!-- Manage Updates -->
+            <div class="booking-card">
+                <div class="booking-header" style="background: var(--gray-800);">
+                    <h3><i class="fas fa-list"></i> Manage Updates</h3>
+                </div>
+                <div style="padding: 1rem; max-height: 300px; overflow-y: auto;">
+                    {% for update in updates %}
+                    <div class="{% if update.is_active %}update-active{% else %}update-inactive{% endif %}"
+                        style="padding: 1rem; background: var(--gray-50); border-radius: 8px; margin-bottom: 0.75rem;">
+                        <div style="display: flex; justify-content: space-between; align-items: start;">
+                            <div>
+                                <h4 style="margin: 0 0 0.25rem 0; font-size: 0.95rem;">{{ update.title }}</h4>
+                                <small style="color: var(--gray-500);">{{ update.created_at.strftime('%d %b %Y')
+                                    }}</small>
+                            </div>
+                            <div style="display: flex; gap: 0.5rem;">
+                                <a href="{{ url_for('toggle_update', update_id=update.id) }}"
+                                    class="{% if update.is_active %}link-active{% else %}link-inactive{% endif %}"
+                                    style="font-size: 1rem;">
+                                    <i class="fas fa-{% if update.is_active %}eye{% else %}eye-slash{% endif %}"></i>
+                                </a>
+                                <a href="{{ url_for('delete_update', update_id=update.id) }}"
+                                    onclick="return confirm('Delete this update?')"
+                                    style="color: var(--primary-red); font-size: 1rem;">
+                                    <i class="fas fa-trash"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    {% else %}
+                    <p style="text-align: center; color: var(--gray-500);">No updates posted yet.</p>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+
+        <!-- Tour Inquiries / Bookings -->
+        <div class="booking-card" style="margin-top: 2rem;">
+            <div class="booking-header"
+                style="background: linear-gradient(135deg, var(--primary-red), var(--primary-green));">
+                <h3><i class="fas fa-calendar-check"></i> Tour Inquiries ({{ bookings|length }})</h3>
+            </div>
+            <div style="padding: 1rem; overflow-x: auto;">
+                {% if bookings %}
+                <table style="width: 100%; border-collapse: collapse; min-width: 800px;">
+                    <thead>
+                        <tr style="background: var(--gray-100); text-align: left;">
+                            <th style="padding: 1rem; border-bottom: 2px solid var(--gray-200);">Customer</th>
+                            <th style="padding: 1rem; border-bottom: 2px solid var(--gray-200);">Phone</th>
+                            <th style="padding: 1rem; border-bottom: 2px solid var(--gray-200);">Route</th>
+                            <th style="padding: 1rem; border-bottom: 2px solid var(--gray-200);">Date</th>
+                            <th style="padding: 1rem; border-bottom: 2px solid var(--gray-200);">Days</th>
+                            <th style="padding: 1rem; border-bottom: 2px solid var(--gray-200);">Bus</th>
+                            <th style="padding: 1rem; border-bottom: 2px solid var(--gray-200);">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for booking in bookings %}
+                        <tr>
+                            <td style="padding: 1rem; border-bottom: 1px solid var(--gray-200);">
+                                <strong>{{ booking.customer_name }}</strong>
+                                {% if booking.passengers > 1 %}
+                                <br><small style="color: var(--gray-500);">{{ booking.passengers }} passengers</small>
+                                {% endif %}
+                            </td>
+                            <td style="padding: 1rem; border-bottom: 1px solid var(--gray-200);">
+                                <a href="tel:{{ booking.phone }}" style="color: var(--primary-red);">{{ booking.phone
+                                    }}</a>
+                                <br>
+                                <a href="https://wa.me/91{{ booking.phone }}" target="_blank"
+                                    style="color: #25D366; font-size: 0.8rem;">
+                                    <i class="fab fa-whatsapp"></i> WhatsApp
+                                </a>
+                            </td>
+                            <td style="padding: 1rem; border-bottom: 1px solid var(--gray-200);">
+                                {{ booking.source }} → {{ booking.destination }}
+                            </td>
+                            <td style="padding: 1rem; border-bottom: 1px solid var(--gray-200);">
+                                {{ booking.travel_date }}
+                                {% if booking.end_date %}
+                                <br><small>to {{ booking.end_date }}</small>
+                                {% endif %}
+                            </td>
+                            <td style="padding: 1rem; border-bottom: 1px solid var(--gray-200);">
+                                <span
+                                    style="background: var(--primary-green); color: white; padding: 0.25rem 0.5rem; border-radius: 4px;">
+                                    {{ booking.num_days or 1 }} day{{ 's' if (booking.num_days or 1) > 1 else '' }}
+                                </span>
+                            </td>
+                            <td style="padding: 1rem; border-bottom: 1px solid var(--gray-200);">
+                                {{ booking.bus_number or 'Any' }}
+                            </td>
+                            <td style="padding: 1rem; border-bottom: 1px solid var(--gray-200);">
+                                <a href="{{ url_for('delete_booking', booking_id=booking.id) }}"
+                                    onclick="return confirm('Delete this booking?')" style="color: var(--primary-red);">
+                                    <i class="fas fa-trash"></i>
+                                </a>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+                {% else %}
+                <p style="text-align: center; color: var(--gray-500); padding: 2rem;">No tour inquiries yet.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

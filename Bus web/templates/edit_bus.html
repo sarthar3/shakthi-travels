@@ -1,0 +1,186 @@
+{% extends 'base.html' %}
+
+{% block title %}Edit Bus {{ bus.number }} - Admin | Shakthi Travels{% endblock %}
+
+{% block content %}
+<section class="booking-section">
+    <div class="container">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+            <h1 class="section-title" style="margin-bottom: 0;">
+                <i class="fas fa-edit"></i> Edit Bus <span>{{ bus.number }}</span>
+            </h1>
+            <a href="{{ url_for('admin') }}" style="color: var(--gray-600);">
+                <i class="fas fa-arrow-left"></i> Back to Dashboard
+            </a>
+        </div>
+
+        <div class="booking-card">
+            <div class="booking-header"
+                style="background: linear-gradient(135deg, var(--primary-red), var(--primary-green));">
+                <h3><i class="fas fa-bus"></i> Bus Details</h3>
+            </div>
+
+            <form action="{{ url_for('edit_bus', bus_id=bus.id) }}" method="POST" enctype="multipart/form-data"
+                class="booking-form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="number">Bus Number *</label>
+                        <input type="text" id="number" name="number" class="form-input" value="{{ bus.number }}"
+                            required>
+                    </div>
+                    <div class="form-group">
+                        <label for="seats">Number of Seats</label>
+                        <input type="number" id="seats" name="seats" class="form-input" value="{{ bus.seats }}" min="10"
+                            max="60">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="description">Description</label>
+                    <textarea id="description" name="description" class="form-input" rows="3"
+                        placeholder="AC, Push-back seats, Music system...">{{ bus.description or '' }}</textarea>
+                </div>
+
+                <!-- Current Main Image -->
+                <div class="form-group">
+                    <label>Current Main Image</label>
+                    <div style="margin: 0.5rem 0;">
+                        <img src="{{ bus.image_url }}" alt="Current Image"
+                            style="max-width: 300px; border-radius: 8px; border: 2px solid var(--gray-200);">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="main_image"><i class="fas fa-upload"></i> Upload New Main Image</label>
+                    <input type="file" id="main_image" name="main_image" class="form-input" accept="image/*"
+                        style="padding: 0.5rem;">
+                    <small style="color: var(--gray-500);">Leave empty to keep current image</small>
+                </div>
+
+                <div class="form-group">
+                    <label for="video_url"><i class="fab fa-youtube"></i> Video URL (YouTube)</label>
+                    <input type="url" id="video_url" name="video_url" class="form-input"
+                        value="{{ bus.video_url or '' }}" placeholder="https://www.youtube.com/watch?v=...">
+                    <small style="color: var(--gray-500);">Paste a YouTube video link to showcase this bus</small>
+                </div>
+
+                <h3 style="margin: 1.5rem 0 1rem; color: var(--gray-700);">
+                    <i class="fas fa-images"></i> Gallery Images
+                </h3>
+
+                {% if bus.get_gallery() %}
+                <p style="color: var(--gray-500); margin-bottom: 1rem;">Current gallery images (check to keep):</p>
+                <div style="display: flex; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.5rem;">
+                    {% for img in bus.get_gallery() %}
+                    <label style="cursor: pointer; position: relative;">
+                        <input type="checkbox" name="keep_gallery[]" value="{{ img }}" checked
+                            style="position: absolute; top: 5px; left: 5px; width: 20px; height: 20px;">
+                        <img src="{{ img }}" alt="Gallery"
+                            style="width: 120px; height: 80px; object-fit: cover; border-radius: 8px; border: 2px solid var(--gray-200);">
+                    </label>
+                    {% endfor %}
+                </div>
+                {% endif %}
+
+                <div class="form-group">
+                    <label for="gallery_images"><i class="fas fa-plus-circle"></i> Add More Gallery Images</label>
+                    <input type="file" name="gallery_images" class="form-input" accept="image/*" multiple
+                        style="padding: 0.5rem;">
+                    <small style="color: var(--gray-500);">Select multiple images to add to the gallery</small>
+                </div>
+
+                <!-- Bus Features -->
+                <h3 style="margin: 1.5rem 0 1rem; color: var(--gray-700);">
+                    <i class="fas fa-star"></i> Bus Features
+                </h3>
+                {% set current_features = bus.get_features() %}
+                <div
+                    style="display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 0.5rem; margin-bottom: 1rem;">
+                    <label
+                        style="display: flex; align-items: center; gap: 0.5rem; font-size: 0.85rem; cursor: pointer;">
+                        <input type="checkbox" name="features" value="Music System" {% if 'Music System' in
+                            current_features %}checked{% endif %}> 🎵 Music System
+                    </label>
+                    <label
+                        style="display: flex; align-items: center; gap: 0.5rem; font-size: 0.85rem; cursor: pointer;">
+                        <input type="checkbox" name="features" value="TV/LCD Screen" {% if 'TV/LCD Screen' in
+                            current_features %}checked{% endif %}> 📺 TV/LCD Screen
+                    </label>
+                    <label
+                        style="display: flex; align-items: center; gap: 0.5rem; font-size: 0.85rem; cursor: pointer;">
+                        <input type="checkbox" name="features" value="AC" {% if 'AC' in current_features %}checked{%
+                            endif %}> ❄️ AC
+                    </label>
+                    <label
+                        style="display: flex; align-items: center; gap: 0.5rem; font-size: 0.85rem; cursor: pointer;">
+                        <input type="checkbox" name="features" value="Push Back Seats" {% if 'Push Back Seats' in
+                            current_features %}checked{% endif %}> 💺 Push Back Seats
+                    </label>
+                    <label
+                        style="display: flex; align-items: center; gap: 0.5rem; font-size: 0.85rem; cursor: pointer;">
+                        <input type="checkbox" name="features" value="DJ Sound" {% if 'DJ Sound' in current_features
+                            %}checked{% endif %}> 🎧 DJ Sound
+                    </label>
+                    <label
+                        style="display: flex; align-items: center; gap: 0.5rem; font-size: 0.85rem; cursor: pointer;">
+                        <input type="checkbox" name="features" value="Laser Lights" {% if 'Laser Lights' in
+                            current_features %}checked{% endif %}> 🌟 Laser Lights
+                    </label>
+                    <label
+                        style="display: flex; align-items: center; gap: 0.5rem; font-size: 0.85rem; cursor: pointer;">
+                        <input type="checkbox" name="features" value="Ambient Lights" {% if 'Ambient Lights' in
+                            current_features %}checked{% endif %}> 💡 Ambient Lights
+                    </label>
+                    <label
+                        style="display: flex; align-items: center; gap: 0.5rem; font-size: 0.85rem; cursor: pointer;">
+                        <input type="checkbox" name="features" value="Outer Lighting" {% if 'Outer Lighting' in
+                            current_features %}checked{% endif %}> ✨ Outer Lighting
+                    </label>
+                    <label
+                        style="display: flex; align-items: center; gap: 0.5rem; font-size: 0.85rem; cursor: pointer;">
+                        <input type="checkbox" name="features" value="Snow Effect" {% if 'Snow Effect' in
+                            current_features %}checked{% endif %}> ❄️ Snow Effect
+                    </label>
+                    <label
+                        style="display: flex; align-items: center; gap: 0.5rem; font-size: 0.85rem; cursor: pointer;">
+                        <input type="checkbox" name="features" value="CCTV Camera" {% if 'CCTV Camera' in
+                            current_features %}checked{% endif %}> 📹 CCTV Camera
+                    </label>
+                    <label
+                        style="display: flex; align-items: center; gap: 0.5rem; font-size: 0.85rem; cursor: pointer;">
+                        <input type="checkbox" name="features" value="WiFi" {% if 'WiFi' in current_features %}checked{%
+                            endif %}> 📶 WiFi
+                    </label>
+                    <label
+                        style="display: flex; align-items: center; gap: 0.5rem; font-size: 0.85rem; cursor: pointer;">
+                        <input type="checkbox" name="features" value="Charging Points" {% if 'Charging Points' in
+                            current_features %}checked{% endif %}> 🔌 Charging Points
+                    </label>
+                </div>
+                <div class="form-group">
+                    <label for="custom_features">Other Features (comma separated)</label>
+                    {% set preset_features = ['Music System', 'TV/LCD Screen', 'AC', 'Push Back Seats', 'DJ Sound',
+                    'Laser Lights', 'Ambient Lights', 'Outer Lighting', 'Snow Effect', 'CCTV Camera', 'WiFi', 'Charging
+                    Points'] %}
+                    {% set custom_list = [] %}
+                    {% for f in current_features %}{% if f not in preset_features %}{% set _ = custom_list.append(f)
+                    %}{% endif %}{% endfor %}
+                    <input type="text" id="custom_features" name="custom_features" class="form-input"
+                        value="{{ custom_list | join(', ') }}" placeholder="e.g. Mini Fridge, Curtains, GPS">
+                </div>
+
+                <div style="display: flex; gap: 1rem; margin-top: 2rem;">
+                    <button type="submit" class="btn-submit" style="flex: 1;">
+                        <i class="fas fa-save"></i> Save Changes
+                    </button>
+                    <a href="{{ url_for('delete_bus', bus_id=bus.id) }}"
+                        onclick="return confirm('Are you sure you want to delete Bus {{ bus.number }}?')"
+                        style="background: var(--gray-700); color: white; padding: 1rem 2rem; border-radius: 8px; display: flex; align-items: center; gap: 0.5rem; text-decoration: none;">
+                        <i class="fas fa-trash"></i> Delete Bus
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>
+{% endblock %}

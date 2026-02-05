@@ -1,0 +1,172 @@
+{% extends 'base.html' %}
+
+{% block title %}Book Your Bus - Shakthi Travels{% endblock %}
+
+{% block content %}
+<section class="booking-section">
+    <div class="container">
+        <div style="display: grid; grid-template-columns: 1fr 300px; gap: 2rem; align-items: start;">
+            <!-- Booking Form -->
+            <div class="booking-card">
+                <div class="booking-header">
+                    <h2><i class="fas fa-ticket"></i> Book Your Journey</h2>
+                    <p>Fill in the details below and we'll get back to you shortly</p>
+                </div>
+
+                <form action="{{ url_for('book') }}" method="POST" class="booking-form">
+                    <!-- Personal Details -->
+                    <h3 style="margin-bottom: 1rem; color: var(--gray-700);">
+                        <i class="fas fa-user"></i> Personal Details
+                    </h3>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="name">Full Name *</label>
+                            <input type="text" id="name" name="name" class="form-input"
+                                placeholder="Enter your full name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Mobile Number *</label>
+                            <input type="tel" id="phone" name="phone" class="form-input"
+                                placeholder="Enter mobile number" required pattern="[0-9]{10}">
+                        </div>
+                    </div>
+
+                    <!-- Trip Details -->
+                    <h3 style="margin: 1.5rem 0 1rem; color: var(--gray-700);">
+                        <i class="fas fa-route"></i> Trip Details
+                    </h3>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="source">From (Pickup Location) *</label>
+                            <input type="text" id="source" name="source" class="form-input"
+                                value="{{ request.args.get('source', 'Bhavani') }}" placeholder="e.g. Bhavani" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="destination">To (Drop Location) *</label>
+                            <input type="text" id="destination" name="destination" class="form-input"
+                                value="{{ request.args.get('destination', '') }}" placeholder="e.g. Ooty" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="date">Start Date *</label>
+                            <input type="date" id="date" name="date" class="form-input"
+                                value="{{ request.args.get('date', '') }}" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="end_date">End Date (Return)</label>
+                            <input type="date" id="end_date" name="end_date" class="form-input">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="num_days">Number of Days *</label>
+                            <input type="number" id="num_days" name="num_days" class="form-input"
+                                placeholder="How many days?" min="1" max="30" value="1" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="bus_number">Preferred Bus</label>
+                            <select id="bus_number" name="bus_number" class="form-input">
+                                <option value="">Any Available Bus</option>
+                                {% for bus in buses %}
+                                <option value="{{ bus.number }}" {% if request.args.get('bus_number')==bus.number
+                                    %}selected{% endif %}>
+                                    Bus {{ bus.number }} ({{ bus.seats }} Seats)
+                                </option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="passengers">Number of Passengers</label>
+                        <input type="number" id="passengers" name="passengers" class="form-input"
+                            placeholder="How many people?" min="1" max="60" value="1">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="notes">Special Requirements (Optional)</label>
+                        <textarea id="notes" name="notes" class="form-input" rows="3"
+                            placeholder="Any special requests or requirements..."></textarea>
+                    </div>
+
+                    <!-- Submit -->
+                    <button type="submit" class="btn-submit">
+                        <i class="fas fa-paper-plane"></i> Submit Rental Request
+                    </button>
+
+                    <p style="text-align: center; margin-top: 1rem; color: var(--gray-500); font-size: 0.875rem;">
+                        <i class="fas fa-info-circle"></i>
+                        We'll call you within 30 minutes to confirm your booking.
+                    </p>
+                </form>
+            </div>
+
+            <!-- Manager Info Sidebar -->
+            <div class="manager-sidebar">
+                <div class="booking-card" style="position: sticky; top: 100px;">
+                    <div class="booking-header"
+                        style="background: linear-gradient(135deg, var(--primary-green), var(--primary-green-dark));">
+                        <h3><i class="fas fa-user-tie"></i> Contact Manager</h3>
+                    </div>
+                    <div style="padding: 1.5rem; text-align: center;">
+                        <div
+                            style="width: 80px; height: 80px; background: linear-gradient(135deg, var(--primary-red), var(--primary-green)); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; font-size: 2rem; color: white;">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <h4 style="font-size: 1.25rem; margin-bottom: 0.5rem;">{{ manager.name }}</h4>
+                        <p style="color: var(--gray-500); margin-bottom: 1rem;">Travel Manager</p>
+
+                        <div style="text-align: left; padding: 1rem; background: var(--gray-50); border-radius: 8px;">
+                            <p style="margin-bottom: 0.75rem;">
+                                <i class="fas fa-phone" style="color: var(--primary-green); width: 20px;"></i>
+                                <a href="tel:{{ manager.phone1 }}" style="color: var(--gray-700);">{{ manager.phone1
+                                    }}</a>
+                            </p>
+                            <p style="margin-bottom: 0.75rem;">
+                                <i class="fas fa-phone" style="color: var(--primary-green); width: 20px;"></i>
+                                <a href="tel:{{ manager.phone2 }}" style="color: var(--gray-700);">{{ manager.phone2
+                                    }}</a>
+                            </p>
+                            <p style="margin-bottom: 0.75rem;">
+                                <i class="fas fa-map-marker-alt" style="color: var(--primary-red); width: 20px;"></i>
+                                {{ manager.location }}
+                            </p>
+                            <p>
+                                <i class="fab fa-instagram" style="color: #E1306C; width: 20px;"></i>
+                                <a href="https://instagram.com/shakthi_travels" target="_blank"
+                                    style="color: var(--gray-700);">{{ manager.instagram }}</a>
+                            </p>
+                        </div>
+
+                        <div style="margin-top: 1rem; display: flex; flex-direction: column; gap: 0.5rem;">
+                            <a href="tel:{{ manager.phone1 }}"
+                                style="background: var(--primary-red); color: white; padding: 0.75rem; border-radius: 50px; display: flex; align-items: center; justify-content: center; gap: 0.5rem;">
+                                <i class="fas fa-phone"></i> Call Now
+                            </a>
+                            <a href="https://wa.me/91{{ manager.phone1 }}" target="_blank"
+                                style="background: #25D366; color: white; padding: 0.75rem; border-radius: 50px; display: flex; align-items: center; justify-content: center; gap: 0.5rem;">
+                                <i class="fab fa-whatsapp"></i> WhatsApp
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+    @media (max-width: 900px) {
+        .booking-section .container>div {
+            grid-template-columns: 1fr !important;
+        }
+
+        .manager-sidebar .booking-card {
+            position: static !important;
+        }
+    }
+</style>
+{% endblock %}

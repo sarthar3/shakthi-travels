@@ -1,0 +1,476 @@
+{% extends 'base.html' %}
+
+{% block title %}Shakthi Travels - Premium Tourist Bus Service | Bhavani, Erode{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero">
+    <div class="hero-content">
+        <span class="hero-badge">
+            <i class="fas fa-star"></i> Premium Bus Rental Service
+        </span>
+        <h1 class="hero-title">Travel with Comfort & Style</h1>
+        <p class="hero-subtitle">
+            Rent premium tourist buses for All India Tours from Erode region.
+            Perfect for pilgrimages, family trips, college tours & international tourists exploring India.
+        </p>
+
+        <!-- Search Box -->
+        <form class="search-box" action="{{ url_for('book') }}" method="GET">
+            <div class="search-field">
+                <label for="source">From</label>
+                <input type="text" id="source" name="source" placeholder="Pickup Location">
+            </div>
+            <div class="search-field">
+                <label for="destination">To</label>
+                <input type="text" id="destination" name="destination" placeholder="Destination">
+            </div>
+            <div class="search-field">
+                <label for="date">Date</label>
+                <input type="date" id="date" name="date">
+            </div>
+            <div class="search-field">
+                <label for="num_days">No. of Days</label>
+                <input type="number" id="num_days" name="num_days" min="1" max="30" value="1" placeholder="Days">
+            </div>
+            <button type="submit" class="search-btn">
+                <i class="fas fa-search"></i> Book Now
+            </button>
+        </form>
+
+        <!-- Latest Updates -->
+        {% if updates %}
+        <div style="margin-top: 2rem; max-width: 600px;">
+            <div
+                style="background: rgba(255,255,255,0.15); backdrop-filter: blur(10px); border-radius: 12px; padding: 1rem; border: 1px solid rgba(255,255,255,0.3);">
+                <h4 style="color: white; margin-bottom: 0.75rem; font-size: 0.9rem;">
+                    <i class="fas fa-bullhorn"></i> Latest Updates
+                </h4>
+                {% for update in updates[:3] %}
+                <div
+                    style="background: rgba(255,255,255,0.1); padding: 0.75rem; border-radius: 8px; margin-bottom: 0.5rem;">
+                    <strong style="color: #FFD700; font-size: 0.9rem;">{{ update.title }}</strong>
+                    {% if update.content %}
+                    <p style="color: rgba(255,255,255,0.9); font-size: 0.8rem; margin-top: 0.25rem;">{{
+                        update.content[:100] }}{% if update.content|length > 100 %}...{% endif %}</p>
+                    {% endif %}
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</section>
+
+<!-- Trust Section -->
+<section class="trust-section">
+    <div class="container">
+        <h2 class="section-title">Why Choose <span>Shakthi Travels?</span></h2>
+        <div class="trust-grid">
+            <div class="trust-card fade-in">
+                <div class="trust-icon">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <h3 class="trust-title">Safe & Reliable</h3>
+                <p class="trust-desc">Experienced drivers with years of expertise. Your safety is our priority.</p>
+            </div>
+            <div class="trust-card fade-in">
+                <div class="trust-icon">
+                    <i class="fas fa-couch"></i>
+                </div>
+                <h3 class="trust-title">Comfortable Seats</h3>
+                <p class="trust-desc">Luxury push-back seats with ample legroom for a relaxing journey.</p>
+            </div>
+            <div class="trust-card fade-in">
+                <div class="trust-icon">
+                    <i class="fas fa-rupee-sign"></i>
+                </div>
+                <h3 class="trust-title">Best Price</h3>
+                <p class="trust-desc">Competitive pricing with no hidden charges. Value for your money.</p>
+            </div>
+            <div class="trust-card fade-in">
+                <div class="trust-icon">
+                    <i class="fas fa-headset"></i>
+                </div>
+                <h3 class="trust-title">24/7 Support</h3>
+                <p class="trust-desc">Round the clock customer support. Call us anytime for assistance.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Popular Tours & Services -->
+<section class="routes-section" id="routes">
+    <div class="container">
+        <h2 class="section-title">Our <span>Services</span></h2>
+        <div class="routes-grid">
+            <a href="{{ url_for('book') }}" class="route-card fade-in">
+                <div class="route-icon">
+                    <i class="fas fa-om"></i>
+                </div>
+                <div class="route-info">
+                    <h4>Thirupathi</h4>
+                    <p>Pilgrimage Tour</p>
+                </div>
+                <i class="fas fa-chevron-right route-arrow"></i>
+            </a>
+            <a href="{{ url_for('book') }}" class="route-card fade-in">
+                <div class="route-icon">
+                    <i class="fas fa-praying-hands"></i>
+                </div>
+                <div class="route-info">
+                    <h4>Shirdi</h4>
+                    <p>Sai Baba Temple</p>
+                </div>
+                <i class="fas fa-chevron-right route-arrow"></i>
+            </a>
+            <a href="{{ url_for('book') }}" class="route-card fade-in">
+                <div class="route-icon">
+                    <i class="fas fa-gopuram"></i>
+                </div>
+                <div class="route-info">
+                    <h4>Ayodhya</h4>
+                    <p>Ram Mandir</p>
+                </div>
+                <i class="fas fa-chevron-right route-arrow"></i>
+            </a>
+            <a href="{{ url_for('book') }}" class="route-card fade-in">
+                <div class="route-icon">
+                    <i class="fas fa-globe-asia"></i>
+                </div>
+                <div class="route-info">
+                    <h4>All India Tour</h4>
+                    <p>Custom Packages</p>
+                </div>
+                <i class="fas fa-chevron-right route-arrow"></i>
+            </a>
+            <a href="{{ url_for('book') }}" class="route-card fade-in">
+                <div class="route-icon">
+                    <i class="fas fa-graduation-cap"></i>
+                </div>
+                <div class="route-info">
+                    <h4>College IV Tours</h4>
+                    <p>Food & Stay Included</p>
+                </div>
+                <i class="fas fa-chevron-right route-arrow"></i>
+            </a>
+            <a href="{{ url_for('book') }}" class="route-card fade-in">
+                <div class="route-icon">
+                    <i class="fas fa-heart"></i>
+                </div>
+                <div class="route-info">
+                    <h4>Wedding Functions</h4>
+                    <p>Marriage Transport</p>
+                </div>
+                <i class="fas fa-chevron-right route-arrow"></i>
+            </a>
+            <a href="{{ url_for('book') }}" class="route-card fade-in">
+                <div class="route-icon">
+                    <i class="fas fa-users"></i>
+                </div>
+                <div class="route-info">
+                    <h4>Family Gatherings</h4>
+                    <p>Reunions & Trips</p>
+                </div>
+                <i class="fas fa-chevron-right route-arrow"></i>
+            </a>
+            <a href="{{ url_for('book') }}" class="route-card fade-in">
+                <div class="route-icon">
+                    <i class="fas fa-briefcase"></i>
+                </div>
+                <div class="route-info">
+                    <h4>Corporate Events</h4>
+                    <p>Meetings & Seminars</p>
+                </div>
+                <i class="fas fa-chevron-right route-arrow"></i>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Fleet Section -->
+<section class="fleet-section" id="fleet">
+    <div class="container">
+        <h2 class="section-title">Our Premium <span>Fleet</span></h2>
+        <div class="fleet-grid">
+            {% for bus in buses %}
+            <div class="bus-card fade-in" onclick="openModal('modal-{{ bus.id }}')">
+                <div class="bus-card-image" style="background-image: url('{{ bus.image_url }}');">
+                    <span class="bus-badge">Premium</span>
+                </div>
+                <div class="bus-card-content">
+                    <h3 class="bus-number">Bus {{ bus.number }}</h3>
+                    <div class="bus-rating">
+                        <span class="stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                        </span>
+                        <span>4.5 (120+ trips)</span>
+                    </div>
+                    <div class="bus-features">
+                        <span class="bus-feature"><i class="fas fa-chair"></i> {{ bus.seats }} Seats</span>
+                        {% for feature in bus.get_features()[:3] %}
+                        <span class="bus-feature"><i class="fas fa-check-circle"></i> {{ feature }}</span>
+                        {% endfor %}
+                    </div>
+                    <a href="{{ url_for('book', bus_number=bus.number) }}" class="bus-cta">
+                        Book This Bus
+                    </a>
+                </div>
+            </div>
+
+            <!-- Modal with Gallery -->
+            <div id="modal-{{ bus.id }}" class="modal">
+                <div class="modal-content" style="max-width: 800px;">
+                    <button class="modal-close" onclick="closeModal('modal-{{ bus.id }}')">&times;</button>
+
+                    <!-- Main Image -->
+                    <img src="{{ bus.image_url }}" alt="Bus {{ bus.number }}" class="modal-image"
+                        id="main-img-{{ bus.id }}">
+
+                    <!-- Gallery Thumbnails -->
+                    {% if bus.get_gallery() %}
+                    <div
+                        style="display: flex; gap: 0.5rem; padding: 0.5rem; overflow-x: auto; background: var(--gray-100);">
+                        <img src="{{ bus.image_url }}" alt="Main"
+                            style="width: 80px; height: 50px; object-fit: cover; border-radius: 4px; cursor: pointer; border: 2px solid var(--primary-red);"
+                            onclick="document.getElementById('main-img-{{ bus.id }}').src='{{ bus.image_url }}'">
+                        {% for img in bus.get_gallery() %}
+                        <img src="{{ img }}" alt="Gallery"
+                            style="width: 80px; height: 50px; object-fit: cover; border-radius: 4px; cursor: pointer; border: 2px solid transparent;"
+                            onclick="document.getElementById('main-img-{{ bus.id }}').src='{{ img }}'">
+                        {% endfor %}
+                    </div>
+                    {% endif %}
+
+                    <div class="modal-body">
+                        <h2 class="modal-title">Bus {{ bus.number }}</h2>
+                        <div class="bus-rating" style="margin-bottom: 1rem;">
+                            <span class="stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                            </span>
+                            <span>4.5 Rating</span>
+                        </div>
+                        <p style="margin-bottom: 1rem; color: #666;">{{ bus.description or 'Luxury tourist bus with
+                            push-back seats and entertainment system. Perfect for group tours, family trips, and
+                            corporate outings.' }}</p>
+
+                        <div class="bus-features" style="margin-bottom: 1.5rem;">
+                            <span class="bus-feature"><i class="fas fa-chair"></i> {{ bus.seats }} Seats</span>
+                            <span class="bus-feature"><i class="fas fa-music"></i> Music System</span>
+                            <span class="bus-feature"><i class="fas fa-first-aid"></i> First Aid</span>
+                        </div>
+
+                        <!-- Video Embed -->
+                        {% if bus.video_url %}
+                        <div style="margin-bottom: 1.5rem;">
+                            <h4 style="margin-bottom: 0.5rem; color: var(--gray-700);"><i class="fas fa-video"></i>
+                                Watch Video</h4>
+                            <div
+                                style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 8px;">
+                                <iframe
+                                    src="{{ bus.video_url.replace('watch?v=', 'embed/').replace('youtu.be/', 'www.youtube.com/embed/') }}"
+                                    style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;"
+                                    frameborder="0" allowfullscreen></iframe>
+                            </div>
+                        </div>
+                        {% endif %}
+
+                        <a href="{{ url_for('book', bus_number=bus.number) }}" class="bus-cta"
+                            style="display: inline-block; padding: 1rem 2rem;">
+                            <i class="fas fa-ticket"></i> Book Now
+                        </a>
+                    </div>
+                </div>
+            </div>
+            {% else %}
+            <p style="text-align: center; grid-column: 1/-1;">No buses available at the moment.</p>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- Testimonials -->
+<section class="testimonials-section">
+    <div class="container">
+        <h2 class="section-title">What Our <span>Customers Say</span></h2>
+        <div class="testimonials-grid">
+            {% for review in reviews %}
+            <div class="testimonial-card fade-in">
+                <div class="testimonial-stars">
+                    {% for i in range(review.rating) %}
+                    <i class="fas fa-star"></i>
+                    {% endfor %}
+                    {% for i in range(5 - review.rating) %}
+                    <i class="far fa-star"></i>
+                    {% endfor %}
+                </div>
+                <p class="testimonial-text">"{{ review.comment or 'Excellent service and comfortable journey. Highly
+                    recommended!' }}"</p>
+                <div class="testimonial-author">
+                    <div class="testimonial-avatar">{{ review.customer_name[0] }}</div>
+                    <div>
+                        <div class="testimonial-name">{{ review.customer_name }}</div>
+                        <div class="testimonial-bus">Bus {{ review.bus_number or 'N/A' }}</div>
+                    </div>
+                </div>
+            </div>
+            {% else %}
+            <!-- Default testimonials if none in DB -->
+            <div class="testimonial-card fade-in">
+                <div class="testimonial-stars">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                </div>
+                <p class="testimonial-text">"Amazing service! The bus was clean, driver was professional, and we reached
+                    on time. Will definitely book again."</p>
+                <div class="testimonial-author">
+                    <div class="testimonial-avatar">R</div>
+                    <div>
+                        <div class="testimonial-name">Rajesh Kumar</div>
+                        <div class="testimonial-bus">Ooty Trip</div>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-card fade-in">
+                <div class="testimonial-stars">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star-half-alt"></i>
+                </div>
+                <p class="testimonial-text">"Booked for our college trip. 50 students had the best time. Comfortable
+                    seats and great music system!"</p>
+                <div class="testimonial-author">
+                    <div class="testimonial-avatar">P</div>
+                    <div>
+                        <div class="testimonial-name">Priya S</div>
+                        <div class="testimonial-bus">College Tour</div>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-card fade-in">
+                <div class="testimonial-stars">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                </div>
+                <p class="testimonial-text">"Best travel agency in Bhavani! We use Shakthi Travels for all our family
+                    functions. Rathish bro always takes care."</p>
+                <div class="testimonial-author">
+                    <div class="testimonial-avatar">M</div>
+                    <div>
+                        <div class="testimonial-name">Murugan</div>
+                        <div class="testimonial-bus">Family Trip</div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- Contact Section -->
+<section class="contact-section" id="contact">
+    <div class="container">
+        <h2 class="section-title text-white">Get In <span style="color: #FFD700;">Touch</span></h2>
+        <div class="contact-grid">
+            <div class="contact-card fade-in">
+                <div class="contact-icon">
+                    <i class="fas fa-phone"></i>
+                </div>
+                <h3 class="contact-title">Call Us</h3>
+                <div class="contact-info">
+                    <p><a href="tel:9443896796">9443896796</a></p>
+                    <p><a href="tel:7845986796">7845986796</a></p>
+                </div>
+            </div>
+            <div class="contact-card fade-in">
+                <div class="contact-icon">
+                    <i class="fab fa-whatsapp"></i>
+                </div>
+                <h3 class="contact-title">WhatsApp</h3>
+                <div class="contact-info">
+                    <p><a href="https://wa.me/919443896796" target="_blank">Message on WhatsApp</a></p>
+                </div>
+            </div>
+            <div class="contact-card fade-in">
+                <div class="contact-icon">
+                    <i class="fas fa-map-marker-alt"></i>
+                </div>
+                <h3 class="contact-title">Location</h3>
+                <div class="contact-info">
+                    <p>Bhavani, Erode</p>
+                    <p>Tamil Nadu, India</p>
+                </div>
+            </div>
+            <div class="contact-card fade-in">
+                <div class="contact-icon">
+                    <i class="fab fa-instagram"></i>
+                </div>
+                <h3 class="contact-title">Follow Us</h3>
+                <div class="contact-info">
+                    <p><a href="https://instagram.com/shakthi_travels" target="_blank">@shakthi_travels</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Leave Review Section -->
+<section class="section" style="background: var(--gray-50);">
+    <div class="container">
+        <h2 class="section-title">Share Your <span>Experience</span></h2>
+        <div style="max-width: 600px; margin: 0 auto;">
+            <form action="{{ url_for('submit_review') }}" method="POST" class="booking-card" style="padding: 2rem;">
+                <div class="form-group">
+                    <label for="name">Your Name</label>
+                    <input type="text" id="name" name="name" class="form-input" placeholder="Enter your name" required>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="bus_number">Bus Used</label>
+                        <select id="bus_number" name="bus_number" class="form-input">
+                            <option value="">Select Bus (Optional)</option>
+                            {% for bus in buses %}
+                            <option value="{{ bus.number }}">Bus {{ bus.number }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="rating">Rating</label>
+                        <select id="rating" name="rating" class="form-input" required>
+                            <option value="5">⭐⭐⭐⭐⭐ Excellent</option>
+                            <option value="4">⭐⭐⭐⭐ Very Good</option>
+                            <option value="3">⭐⭐⭐ Good</option>
+                            <option value="2">⭐⭐ Fair</option>
+                            <option value="1">⭐ Poor</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="comment">Your Review</label>
+                    <textarea id="comment" name="comment" class="form-input" rows="4"
+                        placeholder="Tell us about your experience..."></textarea>
+                </div>
+                <button type="submit" class="btn-submit">
+                    <i class="fas fa-paper-plane"></i> Submit Review
+                </button>
+            </form>
+        </div>
+    </div>
+</section>
+{% endblock %}

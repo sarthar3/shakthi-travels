@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Shakthi Travels - Premium Tourist Bus Service in Bhavani, Erode. Book luxury buses for Ooty, Coimbatore, Salem, Karur and more.">
+    <title>{% block title %}Shakthi Travels - Premium Bus Service | Bhavani, Erode{% endblock %}</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='images/logo.png') }}">
+    <link rel="shortcut icon" type="image/png" href="{{ url_for('static', filename='images/logo.png') }}">
+    <link rel="apple-touch-icon" href="{{ url_for('static', filename='images/logo.png') }}">
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="navbar-container">
+            <a href="{{ url_for('index') }}" class="navbar-logo">
+                <img src="{{ url_for('static', filename='images/logo.png') }}" alt="Shakthi Travels">
+            </a>
+
+            <div class="navbar-menu" id="navbarMenu">
+                <a href="{{ url_for('index') }}" class="navbar-link">Home</a>
+                <a href="{{ url_for('index') }}#fleet" class="navbar-link">Our Fleet</a>
+                <a href="{{ url_for('index') }}#routes" class="navbar-link">Routes</a>
+                <a href="{{ url_for('index') }}#contact" class="navbar-link">Contact</a>
+                <a href="{{ url_for('login') }}" class="navbar-link"><i class="fas fa-user-shield"></i> Admin</a>
+                <a href="{{ url_for('book') }}" class="navbar-cta">
+                    <i class="fas fa-ticket"></i> Book Now
+                </a>
+            </div>
+
+            <div class="navbar-toggle" id="navbarToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Flash Messages -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+    <div
+        style="position: fixed; top: 90px; left: 50%; transform: translateX(-50%); z-index: 1001; width: 90%; max-width: 500px;">
+        {% for category, message in messages %}
+        <div class="alert alert-{{ category }}">
+            <i class="fas fa-{% if category == 'success' %}check-circle{% else %}exclamation-circle{% endif %}"></i>
+            {{ message }}
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+    {% endwith %}
+
+    <!-- Main Content -->
+    {% block content %}{% endblock %}
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <img src="{{ url_for('static', filename='images/logo.png') }}" alt="Shakthi Travels">
+                    <p>Premium tourist bus service in Bhavani, Erode. Serving happy customers since years with
+                        comfortable and safe journeys.</p>
+                    <div class="footer-social">
+                        <a href="https://instagram.com/shakthi_travels" target="_blank" aria-label="Instagram">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="https://wa.me/919443896796" target="_blank" aria-label="WhatsApp">
+                            <i class="fab fa-whatsapp"></i>
+                        </a>
+                        <a href="tel:9443896796" aria-label="Phone">
+                            <i class="fas fa-phone"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="footer-links-section">
+                    <h4 class="footer-title">Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="{{ url_for('index') }}">Home</a></li>
+                        <li><a href="{{ url_for('book') }}">Book a Bus</a></li>
+                        <li><a href="{{ url_for('index') }}#fleet">Our Fleet</a></li>
+                        <li><a href="{{ url_for('index') }}#contact">Contact Us</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-links-section">
+                    <h4 class="footer-title">Our Services</h4>
+                    <ul class="footer-links">
+                        <li><a href="{{ url_for('book') }}">All India Tours</a></li>
+                        <li><a href="{{ url_for('book') }}">Pilgrimage Tours</a></li>
+                        <li><a href="{{ url_for('book') }}">College Tours</a></li>
+                        <li><a href="{{ url_for('book') }}">Family Trips</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-links-section">
+                    <h4 class="footer-title">Contact Info</h4>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-map-marker-alt"></i> Bhavani, Erode</li>
+                        <li><a href="tel:9443896796"><i class="fas fa-phone"></i> 9443896796</a></li>
+                        <li><a href="tel:7845986796"><i class="fas fa-phone"></i> 7845986796</a></li>
+                        <li><i class="fas fa-user"></i> Manager: Rathish Kumar</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2024 Shakthi Travels. All Rights Reserved. | <a href="#"
+                        onclick="openModal('termsModal'); return false;" style="color: var(--accent-gold);">Terms &
+                        Conditions</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Terms & Conditions Modal -->
+    <div class="modal" id="termsModal">
+        <div class="modal-content" style="max-width: 800px; max-height: 90vh; overflow-y: auto;">
+            <button class="modal-close" onclick="closeModal('termsModal')">&times;</button>
+            <div class="modal-body" style="padding: 2rem;">
+                <h2 style="color: var(--primary-red); margin-bottom: 1.5rem; text-align: center;">
+                    <i class="fas fa-file-contract"></i> Terms & Conditions
+                </h2>
+
+                <div style="line-height: 1.8; color: var(--gray-700);">
+                    <h4 style="color: var(--gray-800); margin: 1.5rem 0 0.5rem;"><i class="fas fa-money-bill-wave"></i>
+                        1. Payment & Charges</h4>
+                    <ul style="margin-left: 1.5rem;">
+                        <li>All toll charges (FASTag) and parking fees during the trip shall be borne by
+                            the hirer.</li>
+                        <li>Fuel costs are included in the package unless otherwise specified.</li>
+                        <li>An advance payment of 50% is required at the time of booking.</li>
+                        <li>Balance payment must be made before the trip commences.</li>
+                    </ul>
+
+                    <h4 style="color: var(--gray-800); margin: 1.5rem 0 0.5rem;"><i class="fas fa-traffic-light"></i> 2.
+                        Traffic Violations & Fines</h4>
+                    <ul style="margin-left: 1.5rem;">
+                        <li>Any e-challans, traffic fines, or penalties issued during the rental period are the sole
+                            responsibility of the hirer.</li>
+                        <li>Management will not be liable for any violations incurred during the trip.</li>
+                        <li>The hirer must ensure all passengers comply with traffic and safety regulations.</li>
+                    </ul>
+
+                    <h4 style="color: var(--gray-800); margin: 1.5rem 0 0.5rem;"><i
+                            class="fas fa-exclamation-triangle"></i> 3. Damage & Liability</h4>
+                    <ul style="margin-left: 1.5rem;">
+                        <li>The hirer is responsible for any damage to the bus, seats, interiors, or equipment during
+                            the rental period.</li>
+                        <li>Cost of repairs or replacement for damaged items will be charged to the hirer.</li>
+                        <li>Any loss of accessories, tools, or parts during the trip must be compensated by the hirer.
+                        </li>
+                        <li>The bus must be returned in the same condition as received (normal wear and tear excepted).
+                        </li>
+                    </ul>
+
+                    <h4 style="color: var(--gray-800); margin: 1.5rem 0 0.5rem;"><i class="fas fa-ban"></i> 4.
+                        Prohibited Items & Activities</h4>
+                    <ul style="margin-left: 1.5rem;">
+                        <li>Consumption of alcohol, tobacco, or any illegal substances inside the bus is strictly
+                            prohibited.</li>
+                        <li>Carrying inflammable, explosive, or hazardous materials is not allowed.</li>
+                        <li>Any illegal activities during the trip are the sole responsibility of the hirer.</li>
+                    </ul>
+
+                    <h4 style="color: var(--gray-800); margin: 1.5rem 0 0.5rem;"><i class="fas fa-clock"></i> 5. Trip
+                        Duration & Overtime</h4>
+                    <ul style="margin-left: 1.5rem;">
+                        <li>The agreed trip duration must be adhered to strictly.</li>
+                        <li>Additional hours beyond the agreed time will be charged at applicable overtime rates.</li>
+                        <li>Driver's rest time (minimum 8 hours) must be ensured for trips exceeding 12 hours.</li>
+                        <li><strong>The bus must be returned before the special/temporary permit expiry time.</strong>
+                            Any delays or permit violations are the hirer's responsibility.</li>
+                    </ul>
+
+                    <h4 style="color: var(--gray-800); margin: 1.5rem 0 0.5rem;"><i class="fas fa-times-circle"></i> 6.
+                        Cancellation Policy</h4>
+                    <ul style="margin-left: 1.5rem;">
+                        <li>Cancellation 7+ days before trip: 90% refund</li>
+                        <li>Cancellation 3-7 days before trip: 50% refund</li>
+                        <li>Cancellation less than 3 days: No refund</li>
+                        <li>No-show on trip date: No refund</li>
+                    </ul>
+
+                    <h4 style="color: var(--gray-800); margin: 1.5rem 0 0.5rem;"><i class="fas fa-user-tie"></i> 7.
+                        Driver & Crew</h4>
+                    <ul style="margin-left: 1.5rem;">
+                        <li>Driver accommodation and meals during the trip shall be arranged by the hirer.</li>
+                        <li>The driver has the right to refuse unsafe routes or unreasonable requests.</li>
+                        <li>Management is not responsible for delays due to traffic, weather, or unforeseen
+                            circumstances.</li>
+                    </ul>
+
+                    <h4 style="color: var(--gray-800); margin: 1.5rem 0 0.5rem;"><i class="fas fa-shield-alt"></i> 8.
+                        Insurance & Safety</h4>
+                    <ul style="margin-left: 1.5rem;">
+                        <li>The bus is covered under standard vehicle insurance.</li>
+                        <li>Personal belongings of passengers are not covered under our insurance.</li>
+                        <li>Management is not liable for any personal injury, loss, or accidents during the trip.</li>
+                    </ul>
+
+                    <div style="background: var(--gray-100); padding: 1rem; border-radius: 8px; margin-top: 1.5rem;">
+                        <p style="font-weight: 600; color: var(--primary-red); margin-bottom: 0.5rem;">
+                            <i class="fas fa-info-circle"></i> Important Notice
+                        </p>
+                        <p style="font-size: 0.9rem;">By booking our services, you agree to all the terms and conditions
+                            mentioned above. Management reserves the right to modify these terms at any time. For any
+                            queries, please contact us before booking.</p>
+                    </div>
+                </div>
+
+                <div style="text-align: center; margin-top: 1.5rem;">
+                    <button onclick="closeModal('termsModal')"
+                        style="background: var(--primary-red); color: white; padding: 0.75rem 2rem; border: none; border-radius: 8px; font-size: 1rem; cursor: pointer;">
+                        I Understand
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+
+</html>
